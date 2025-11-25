@@ -1,0 +1,123 @@
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200");
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200");
+html
+{
+    background-color: whitesmoke;
+}
+.outer_a
+{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 97vh;
+    width: 98vw;
+}
+.main_a
+{
+    background-color: white;
+    border-radius: 10px;
+    height: 450px;
+    width: 700px;
+    border: 2px solid #f6f6f6;
+}
+.flex-container_a
+{
+    display: flex;
+}
+.flex-left_a
+{
+    flex: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.flex-right_a
+{
+    flex: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.flex-right-inside_a
+{
+    padding: 10% 10%;
+}
+/* #email
+{
+    height: 40px;
+    border: none;
+    outline: none;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid black;
+} */
+#inst_a
+{
+    height: 40px;
+    outline: none;
+    border: none;
+    align-items: center;
+    border-bottom: 1px solid black;
+    width: 250px;
+    padding-top: 10px;
+}
+.icon_a
+{
+    display: flex;
+    align-items: center;
+
+}
+#upma
+{
+    padding-top: 18px;
+    border-bottom: 1px solid black;
+}
+#login_a
+{
+    color: white;
+    background-color: blueviolet;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 20px;
+    padding-right: 20px;
+    border: none;
+    border-radius: 5px;
+}
+p{
+    font-size: 1rem;
+}
+#login_a:hover
+{
+    opacity: 80%;
+}
+.symbols_a
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.fa-square-facebook
+{
+    font-size: 30px;
+    color: blue;
+}
+.fa-square-twitter
+{
+    font-size: 30px;
+    color: skyblue;
+}
+.fa-google
+{
+    font-size: 25px;
+    color: white;
+}
+.box_a
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: red;
+    height: 34px;
+    width: 34px;
+}
