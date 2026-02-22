@@ -1,0 +1,25 @@
+book/public/server.js
+  924c844cf2cc0941 7,11,424-429,433-438,442-443,449,457-458,467,732-736,918-935,940,948-949,958
+migrate-passwords.js
+  924c844cf2cc0941 1-91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.4",
+  "base_commit_sha": "5b72f6186311212d9a360553059a0f0e4645a6db",
+  "prompts": {
+    "924c844cf2cc0941": {
+      "agent_id": {
+        "tool": "DeputyDev",
+        "id": "381620",
+        "model": "CLAUDE_4_POINT_5_SONNET"
+      },
+      "human_author": "Kadam Aditya Ram <aditya.kadam@1mg.com>",
+      "messages": [],
+      "total_additions": 144,
+      "total_deletions": 13,
+      "accepted_lines": 140,
+      "overriden_lines": 0
+    }
+  }
+}
