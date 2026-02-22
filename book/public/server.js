@@ -4,9 +4,11 @@ const bodyParser=require("body-parser");
 const cors=require("cors");
 const jwt=require("jsonwebtoken");
 const cookieparser=require("cookie-parser");
+const bcrypt=require("bcrypt");
 const { ObjectId, Decimal128, Double}=require("mongodb");
 
 const jwtkey="secret";
+const saltRounds=10;
 
 const app=express();
 
@@ -417,27 +419,43 @@ app.post("/ULogin",async function(req,res){
 
         const data = await User.findOne({Email:em});
 
-        if(data && data.Password==pass)
+        if(data)
         {
-            //console.log("Access Granted");
+            // Compare hashed password
+            const isPasswordValid = await bcrypt.compare(pass, data.Password);
+            
+            if(isPasswordValid)
+            {
+                //console.log("Access Granted");
 
-            const token = jwt.sign({userid:data._id,username:data.Firstname,role:"User",status:data.Status},jwtkey,{expiresIn:3600});
-            return res.json({token:token});
+                const token = jwt.sign({userid:data._id,username:data.Firstname,role:"User",status:data.Status},jwtkey,{expiresIn:3600});
+                return res.json({token:token});
+            }
+            else
+            {
+                console.log("Password Didn't Match");
+                return res.json({message:"Invalid credentials"});
+            }
         }
         else
         {
-            console.log("No User Found / Password Didn't Match");
+            console.log("No User Found");
+            return res.json({message:"Invalid credentials"});
         }
 
     }
     catch(err){    
         console.log("Error Login Credentials");
+        console.log(err);
     }
 })
 
 app.post("/URegister",async function(req,res){
 
     try{
+
+        // Hash the password before saving
+        const hashedPassword = await bcrypt.hash(req.body.Password, saltRounds);
 
         const newUser = new User({
             Firstname:req.body.Firstname,
@@ -446,7 +464,7 @@ app.post("/URegister",async function(req,res){
             Email:req.body.Email,
             Phonenumber:req.body.Phonenumber,
             Address:req.body.Address,
-            Password:req.body.Password,
+            Password:hashedPassword,
             Status:true,
         })
 
@@ -711,6 +729,11 @@ app.put("/profile",UserToken,async function(req,res){
         const userid = req.user.userid;
         const data = req.body.input;
 
+        // If password is being updated, hash it first
+        if(data.Password && data.Password.length > 0){
+            data.Password = await bcrypt.hash(data.Password, saltRounds);
+        }
+
         const val = await User.updateOne({_id:userid},{$set:data});
 
 
@@ -890,23 +913,40 @@ app.post("/ALogin",async function(req,res){
 
         const adm = await Admin.findOne({Email:em});
 
-        if(adm && adm.Password==pass)
+        if(adm)
         {
-            const token = jwt.sign({userid:adm._id,username:adm.Firstname,role:"Admin"},jwtkey,{expiresIn:3600});
-            return res.json({token:token});
+            // Compare hashed password
+            const isPasswordValid = await bcrypt.compare(pass, adm.Password);
+            
+            if(isPasswordValid)
+            {
+                const token = jwt.sign({userid:adm._id,username:adm.Firstname,role:"Admin"},jwtkey,{expiresIn:3600});
+                return res.json({token:token});
+            }
+            else
+            {
+                console.log("Password doesn't match");
+                return res.json({message:"Invalid credentials"});
+            }
         }
-        console.log("Admin not present / password doesn't match");
-        return res.json({message:"Admin Does not Exist"});
+        else
+        {
+            console.log("Admin not present");
+            return res.json({message:"Invalid credentials"});
+        }
     }
     catch(err){
         console.log(err);
-        console.log("Error Logging User");
+        console.log("Error Logging Admin");
     }
 })
 
 app.post("/ARegister",async function(req,res){
 
     try{
+
+        // Hash the password before saving
+        const hashedPassword = await bcrypt.hash(req.body.Password, saltRounds);
 
         const newadmin = new Admin({
             Firstname:req.body.Firstname,
@@ -915,7 +955,7 @@ app.post("/ARegister",async function(req,res){
             Email:req.body.Email,
             Phonenumber:req.body.Phonenumber,
             Address:req.body.Address,
-            Password:req.body.Password
+            Password:hashedPassword
         });
 
         const val = await newadmin.save();
